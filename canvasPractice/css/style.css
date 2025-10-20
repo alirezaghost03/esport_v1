@@ -1,0 +1,202 @@
+/* Reset some default styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+:root {
+  --bg-dark: #0f0f1a;        /* زمینه اصلی تیره */
+  --bg-card: #1a1a2e;        /* کارت‌ها */
+  --primary-purple: #8523e0; /* بنفش نئون */
+  --secondary-blue: #4d79ff; /* آبی روشن */
+  --secondary-blue-light: rgba(77, 122, 255, 0.1); /* آبی روشن */
+  --text-light: #e0e0ff;     /* متن روشن */
+  --accent-glow: rgba(138, 43, 226, 0.5); /* Glow بنفش */
+}
+
+html, body {
+  height: 100%;
+  overflow-x: hidden; /* فقط در صورت نیاز */
+}
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+}
+
+.heroSec {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;      /* عمودی وسط صفحه */
+  align-items: center;         /* افقی وسط صفحه */
+  text-align: center;          /* متن وسط چین */
+  padding: 0 20px;             /* فاصله از لبه‌ها برای موبایل */
+  
+  color: var(--text-light);
+  position: relative;
+  overflow: hidden;
+}
+
+.heroSec h1{
+  font-size: 4rem;
+  margin-top: 200px;
+  cursor:default;
+  user-select: none;
+}
+.heroSec p{
+  
+  margin-top: 30px;
+  opacity: 0.7;
+  font-size: 1.2rem;
+}
+.svg-text {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.svg-text text {
+  user-select: none;
+  color: var(--primary-purple);
+}
+
+.heroSec button{
+  font-size: 1.4rem;
+  border: 0;
+  color: var(--text-light);
+  background-color: var(--primary-purple);
+  padding: 15px 25px;
+  margin-top: 60px;
+  border-radius: 8px;
+}
+
+.canvas {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: -10;
+  background-color: transparent;
+  filter: blur(12px);
+}
+
+.secFeatures {
+  width: 80%;
+  height: 200px;
+  background-color: var(--secondary-blue-light);
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 60px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, .3);
+}
+.feature-card{
+  border-radius: 8px;
+  background-color: var(--secondary-blue-light);
+  height: 100%;
+  width: 100%;
+}
+.feature-card h3{
+  font-size: 1.1rem;
+  color: var(--text-light);
+  margin-top: 24px;
+
+}
+.feature-card p {
+  font-size: 1rem;
+}
+
+.secPricing {
+  background-color: var(--text-light);
+  width: 100%;
+  min-height: 600px;
+  padding: 40px 20px;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+  gap: 20px; /* فاصله بین کارت‌ها */
+  flex-wrap: wrap; /* وقتی صفحه کوچیک شد کارت‌ها زیر هم بیان */
+}
+
+.secPricing .cart{
+  z-index: 10;
+  height: 500px;
+  border-radius: 15px; /* گوشه‌های گرد */
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15); /* سایه ملایم */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content:space-between;
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 0px 10px rgba(0,0,0,0.2);
+  transform: translateY(0);
+  background-color: var(--text-light );
+  position: relative;
+}
+.secPricing .cart::before{
+  content: "";
+  width: 2px;
+  height: 70px;
+  top: 150px;
+  left: -2px;
+  background: linear-gradient(0deg , transparent , var(--accent-glow) , white , var(--accent-glow) ,transparent);
+  position: absolute;
+  transition: all .4s ease-in-out;
+}
+
+.secPricing .cart:hover {
+  transform: translateY(-6px); /* افکت شناور روی هاور */
+  box-shadow: 0 6px 10px rgba(0,0,0,0.2);
+}
+.secPricing .cart:hover::before{
+  transform: translateY(-10px);
+
+}
+.secPricing .cart:nth-child(2){
+  height: 500px;
+} 
+.secPricing .cart:not(:nth-child(2)){
+  height: 400px;
+} 
+.secPricing .cart:active {
+  transform: translateY(-2px); /* افکت شناور روی هاور */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.secPricing .cart h3 {
+  margin-top: 0px;
+  margin-bottom: 10px;
+  font-size: 1.7rem;
+  color: var(--bg-dark);
+  margin-top: 18px;
+}
+
+.secPricing .cart p {
+  text-align: center;
+  color: var(--bg-card);
+  opacity: .6;
+
+}
+.secPricing .cart button{
+  color: white;
+  font-size: 1.1em;
+  background-color: var(--bg-card);
+  padding: 10px ;
+  margin-bottom: 10px;
+  border: 0;
+  border-radius: 8px;
+  width: 100%;
+}
+
+
+.secPricing .cart li{
+  list-style-type: none;
+  color: var(--bg-dark);
+}
